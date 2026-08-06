@@ -5,25 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yüz Sene Yaşamak İçin | TÜBİTAK 2209 Projesi</title>
     
+    <!-- SİTE İKONU (FAVICON) AYARI -->
     <link rel="icon" type="image/jpeg" href="sembol.jpg">
     <link rel="apple-touch-icon" href="sembol.jpg">
     
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     
-    <!-- Google Fontlar -->
+    <!-- Türkçe Karakter Uyumlu Google Fontlar (Merriweather & Open Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome -->
+    <!-- Font Awesome (İkonlar için) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            --primary-color: #2E5049; 
-            --secondary-color: #BC6C25; 
-            --bg-color: #faf9f6; 
+            /* SAĞLIK VE TARİH TEMALI RENK PALETİ */
+            --primary-color: #2E5049; /* Akademik Orman Yeşili */
+            --secondary-color: #BC6C25; /* Kiremit Rengi */
+            --bg-color: #faf9f6; /* Kırık Beyaz */
             --text-dark: #2c3333;
         }
         
@@ -32,21 +34,26 @@
             color: var(--text-dark);
             background-color: var(--bg-color);
             line-height: 1.8;
-            position: relative;
+            position: relative; /* Arkaplan görseli için gerekli */
         }
 
+        /* ARKAPLAN SEMBOLÜ AYARLARI */
         body::before {
             content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
+            position: fixed; /* Sayfa kaydırılsa bile resim sabit kalır */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 'sembol.jpg' dosyasının index.html ile aynı klasörde olması gerekir */
             background-image: url('sembol.jpg'); 
             background-repeat: no-repeat;
             background-position: center center;
-            background-size: 600px auto;
-            opacity: 0.08;
-            z-index: -1;
-            pointer-events: none;
-            filter: grayscale(100%) sepia(20%);
+            background-size: 600px auto; /* Resmin ekrandaki büyüklüğü */
+            opacity: 0.08; /* %8 Opaklık - Yazıları engellememesi için çok silik */
+            z-index: -1; /* İçeriğin arkasında kalmasını sağlar */
+            pointer-events: none; /* Tıklamaları engellemez */
+            filter: grayscale(100%) sepia(20%); /* Hafif eski görünüm efekti */
         }
 
         h1, h2, h3, h4, h5, .navbar-brand {
@@ -56,61 +63,184 @@
         }
 
         .navbar {
-            background-color: rgba(255, 255, 255, 0.95);
+            background-color: rgba(255, 255, 255, 0.95); /* Hafif şeffaf */
             border-bottom: 4px solid var(--primary-color);
             padding: 1rem 0;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
         
-        .navbar-brand { font-weight: 700; font-size: 1.4rem; color: var(--primary-color) !important; }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-color) !important;
+        }
 
         .hero-section {
             background: linear-gradient(rgba(46, 80, 73, 0.9), rgba(46, 80, 73, 0.85)), url('https://images.unsplash.com/photo-1544367563-12123d832d34?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-            background-size: cover; background-position: center;
-            color: white; padding: 140px 0; text-align: center;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 140px 0;
+            text-align: center;
             border-bottom: 5px solid var(--secondary-color);
         }
         
-        .hero-section h1 { color: #fff; font-weight: 700; margin-bottom: 25px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
-
-        .section-padding { padding: 100px 0; }
-        
-        .tubitak-logo-box {
-            background-color: #fff; display: inline-block;
-            padding: 15px 30px; border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin-bottom: 20px;
+        .hero-section h1 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
-        .tubitak-logo-box img { height: 75px; width: auto; }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        /* TÜBİTAK Logo Kutusu (Dikey logoya göre uyarlandı) */
+        .tubitak-logo-box {
+            background-color: #fff;
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        .tubitak-logo-box img {
+            height: 75px;
+            width: auto;
+        }
 
         /* Sekme (Tab) Tasarımı */
+        .nav-tabs {
+            border-bottom: 2px solid #e0e0e0;
+        }
         .nav-tabs .nav-link {
-            color: var(--primary-color); font-weight: 600;
-            padding: 15px 25px; border-radius: 10px 10px 0 0;
-            transition: all 0.3s ease; background-color: rgba(255,255,255,0.5); 
+            color: var(--primary-color);
+            font-weight: 600;
+            font-family: 'Open Sans', sans-serif;
+            border: none;
+            padding: 15px 25px; 
+            border-radius: 10px 10px 0 0;
+            transition: all 0.3s ease;
+            background-color: rgba(255,255,255,0.5); 
         }
         .nav-tabs .nav-link.active {
-            color: #fff; background-color: var(--primary-color); border-bottom: none;
+            color: #fff;
+            background-color: var(--primary-color);
+            border-bottom: none;
+        }
+        .nav-tabs .nav-link:hover:not(.active) {
+            background-color: #e9ecef;
+            color: var(--secondary-color);
+        }
+
+        /* Kart ve Tablo Stilleri */
+        .card-team {
+            border: none;
+            background: rgba(255, 255, 255, 0.9); 
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid var(--secondary-color);
+        }
+        .card-team:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .badge-tubitak {
+            background-color: var(--secondary-color);
+            color: white;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .download-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 6px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-family: 'Open Sans', sans-serif;
+            transition: all 0.3s;
+            border: 1px solid var(--primary-color);
+        }
+        .download-btn:hover {
+            background-color: #fff;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-portal {
+            background-color: #fff;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            border: 1px solid #ced4da;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .btn-portal:hover {
+            background-color: var(--secondary-color);
+            color: #fff;
+            border-color: var(--secondary-color);
         }
 
         .summary-box {
             background-color: rgba(255, 255, 255, 0.95); 
             border-left: 6px solid var(--primary-color);
-            padding: 50px; border-radius: 8px;
+            padding: 50px;
+            border-radius: 8px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.04);
         }
+        
+        /* Tablo arkaplanı */
+        .table-responsive {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            padding: 10px;
+        }
 
-        /* Arşiv Tablo ve Liste */
-        .table-responsive { background-color: rgba(255, 255, 255, 0.95); border-radius: 8px; padding: 10px; }
-        .download-btn { background-color: var(--primary-color); color: white; border-radius: 6px; padding: 8px 20px; font-size: 0.9rem; text-decoration: none; transition: all 0.3s; }
-        .download-btn:hover { background-color: #fff; color: var(--primary-color); border: 1px solid var(--primary-color); }
-        .btn-portal { border: 1px solid #ced4da; padding: 8px 15px; border-radius: 6px; text-decoration: none; color: var(--text-dark); font-size: 0.85rem; transition: all 0.3s; }
-        .btn-portal:hover { background-color: var(--secondary-color); color: white; }
+        .list-group-item {
+            border: 1px solid rgba(0,0,0,0.08);
+            margin-bottom: 10px;
+            border-radius: 8px !important;
+            transition: background 0.2s;
+        }
+        .list-group-item:hover {
+            background-color: #f8f9fa;
+        }
 
-        .timeline-item { border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 20px; margin-bottom: 25px; }
-        .badge-date { background-color: var(--secondary-color); color: white; font-size: 0.8rem; padding: 5px 12px; border-radius: 4px; margin-bottom: 10px; display: inline-block; }
-
-        .card-team { border: none; background: rgba(255, 255, 255, 0.9); border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--secondary-color); }
-        footer { background-color: var(--primary-color); color: #ecf0f1; padding: 60px 0; border-top: 5px solid var(--secondary-color); }
+        footer {
+            background-color: var(--primary-color);
+            color: #ecf0f1;
+            padding: 60px 0;
+            font-size: 0.95rem;
+            border-top: 5px solid var(--secondary-color);
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Dipnot Link Stili */
+        .footnote-link {
+            color: var(--secondary-color);
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .footnote-link:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -118,188 +248,343 @@
     <!-- Navigasyon -->
     <nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="#"><i class="fas fa-leaf me-2"></i>Yüz Sene Yaşamak İçin</a>
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-leaf me-2"></i>Yüz Sene Yaşamak İçin
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item"><a class="nav-link" href="#ozet">Proje Hakkında</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#arsiv">Dijital Arşiv</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#arsiv">Dijital Arşiv</a></li>
                     <li class="nav-item"><a class="nav-link" href="#ekip">Proje Ekibi</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero -->
+    <!-- Hero / Başlık Alanı -->
     <header class="hero-section mt-5">
         <div class="container">
-            <div class="tubitak-logo-box"><img src="tubitak-logo.png" alt="TÜBİTAK Logo"></div>
+            <!-- TÜBİTAK Logosu -->
+            <div class="tubitak-logo-box">
+                <!-- Yerel Logo Dosyası -->
+                <img src="tubitak-logo.png" alt="TÜBİTAK Logo">
+            </div>
             <br>
-            <span class="badge bg-warning text-dark mb-3 fw-bold px-3 py-2">2209-A Üniversite Öğrencileri Araştırma Projesi</span>
+            <span class="badge-tubitak">2209-A Üniversite Öğrencileri Araştırma Projesi</span>
             <h1 class="display-4">"Yüz Sene Yaşamak İçin"</h1>
-            <p class="lead w-75 mx-auto">Osmanlı Son Dönem Sağlık Literatüründe Bir Eser ve Dört Farklı Tercümesi Üzerine Karşılaştırmalı Bir İnceleme</p>
+            <p class="lead w-75 mx-auto" style="font-weight: 300;">Osmanlı Son Dönem Sağlık Literatüründe Bir Eser ve Dört Farklı Tercümesi Üzerine Karşılaştırmalı Bir İnceleme</p>
         </div>
     </header>
 
-    <!-- PROJE HAKKINDA -->
+    <!-- Proje Özeti -->
     <section id="ozet" class="section-padding">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <div class="text-center mb-5">
-                        <h2 class="fw-bold">Proje Hakkında</h2>
-                        <div style="width: 60px; height: 4px; background-color: var(--secondary-color); margin: 20px auto;"></div>
+                        <h2 class="fw-bold">Proje Özeti ve Amaç</h2>
+                        <div style="width: 60px; height: 4px; background-color: var(--secondary-color); margin: 20px auto; border-radius: 2px;"></div>
                     </div>
                     
                     <div class="summary-box">
-                        <h3 class="h4 mb-3 fw-bold">Yüz Sene Yaşamak İçin: Literatür ve Amaç</h3>
-                        <p>Osmanlı’nın son ve Cumhuriyet’in erken dönemine ait uzun ve sağlıklı yaşam literatüründe, birbirine yakın tarihlerde dört farklı çeviriye sahip olmasıyla dikkat çeken <strong>“Yüz Sene Yaşamak İçin” (Pour Vivre Cent Ans, 1913)</strong>, dönemin tıp tarihini, bireysel ve toplumsal hıfzıssıhha (sağlık koruma) yaklaşımlarını anlamak açısından oldukça kıymetli bir kaynaktır.</p>
-                        <p>Bu proje; söz konusu tercüme eserlerin transkripsiyonunu yapmayı ve bu çeviriler üzerinden <em>Pour Vivre Cent Ans</em>’ın hem kültürel hem de bilimsel alımlanışını derinlemesine incelemeyi amaçlamaktadır.</p>
-
-                        <hr class="my-5 opacity-25">
-
-                        <h3 class="h4 mb-4 fw-bold"><i class="far fa-calendar-alt me-2"></i>Proje Süreci ve Çalışma Takvimi</h3>
+                        <p class="mb-4">
+                            Osmanlının son dönemine ait, uzun ve sağlıklı yaşam literatüründe, birbirine yakın tarihlerde dört farklı tercümeye sahip olmasıyla dikkat çekici bir eser olan “Yüz Sene Yaşamak İçin” dönemin tıp tarihine dair incelemelerde bulunmak için önemli bir kaynaktır. Esere dair özet bilgiler içeren kısa bir makale haricinde<a href="#dipnot1" class="footnote-link" title="Dipnota git"><sup>[1]</sup></a> tatmin edici malumat mevcut değildir.
+                        </p>
+                        <p class="mb-4">
+                            Bu proje kapsamında “Yüz Sene Yaşamak İçin” adlı eser üzerine ileri araştırmalar yapmak amacıyla; eserin transkripsiyonu yapılıp farklı tercümeler arasındaki değişiklikler incelenmiştir.
+                        </p>
+                        <p class="mb-4">
+                            <strong>Yöntem:</strong> Çalışmada ilk olarak eserin kaynak metninin ve tercümelerinin dijital temini sağlandıktan sonra proje yürütücüsü ve danışman tarafından latinize edilmiştir. Ardından proje yürütücüsü ve danışman tarafından metin içeriği detaylı mukayeselere tabi tutulmuş ve sonuçlar nitel analizle incelenmiştir.
+                        </p>
+                        <p class="mb-4">
+                            Tam metin ve transkripsiyonların yer alacağı bir kitap çalışması, mukayese sonucu elde edilen sonuçlar için de bir makale çalışması hedeflenmektedir. Makale ve kitap yayınlandığında elde edilen tüm çıktılar bu web sitesine açık erişim olarak eklenecektir.
+                        </p>
+                        <p class="mb-0">
+                            Projeyi tanıtıcı nitelikte bazı örnek sayfalara erişilebilmektedir.
+                        </p>
                         
-                        <div class="timeline-item">
-                            <span class="badge-date">Nisan - Haziran 2025</span>
-                            <h6 class="fw-bold">Mustafa Münif Tercümesi</h6>
-                            <p class="small mb-0">Atatürk Kitaplığı ve TÜYEK Portal üzerinden çoklu baskılarına ulaşılarak metin yazımı ve transkripsiyonu gerçekleştirildi.</p>
-                        </div>
-
-                        <div class="timeline-item">
-                            <span class="badge-date">Temmuz - Ağustos 2025</span>
-                            <h6 class="fw-bold">Emin Hasbi Tercümesi</h6>
-                            <p class="small mb-0">1914 tarihli “Muhafaza-i Hayat Yüz Sene Yaşamak Çaresi” isimli ilk tercümenin transkripsiyonu tamamlandı.</p>
-                        </div>
-
-                        <div class="timeline-item">
-                            <span class="badge-date">Ağustos - Eylül 2025</span>
-                            <h6 class="fw-bold">Mehmed Raif & Mehmed Cemil Tercümesi</h6>
-                            <p class="small mb-0">1916 tarihli tercüme transkribe edildi. Fransa Milli Kütüphanesinden (BnF) orijinal Fransızca kaynak metin temin edildi.</p>
-                        </div>
-
-                        <div class="timeline-item">
-                            <span class="badge-date">Kasım 2025 - Ocak 2026</span>
-                            <h6 class="fw-bold">Besim Ömer Akalın Tercümesi ve Ek Kaynaklar</h6>
-                            <p class="small mb-0">BİSAV Kütüphanesindeki nüsha üzerinden 1927 tarihli "Yüz Yıl Yaşamak İçin 22 Emr-i Sıhhiye" transkribe edildi.</p>
-                        </div>
-
-                        <hr class="my-5 opacity-25">
-
-                        <h3 class="h4 mb-4 fw-bold"><i class="fas fa-microscope me-2"></i>Yöntem ve Temel Bulgular</h3>
-                        <ul class="list-unstyled">
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i><strong>Yoğun Toplumsal İlgi:</strong> Kısa sürede 4 farklı çeviri, halkın sağlık bilgilerine duyduğu ihtiyacı gösterir.</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i><strong>Aydınlatma Misyonu:</strong> Hekimlerin halkı bilinçlendirme görevini üstlendiği görülmektedir.</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i><strong>Paradigma Geçişi:</strong> Klasik tıp ile modern tıp arasındaki geçiş net hissedilmektedir.</li>
-                        </ul>
+                        <!-- Akademik Dipnot Alanı -->
+                        <hr class="my-4" style="opacity: 0.15;">
+                        <p id="dipnot1" class="mb-0 text-muted" style="font-size: 0.85rem;">
+                            <sup>[1]</sup> Erdemir, Ayşegül Demirhan. 2012. "İstanbul'dan Üç Ünlü Hekim'in (Mustafa Münif Paşa, İhsan Sami ve Saim Ali Dilemre) Üç Eseri ve Yorumlamalar." <em>Türk Dünyası Araştırmaları</em>, sayı 197: 53-70.
+                        </p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- DİJİTAL ARŞİV (GERİ GETİRİLEN BÖLÜM) -->
+    <!-- Dijital Arşiv (Dosya Yükleme Alanı) -->
     <section id="arsiv" class="section-padding">
         <div class="container">
             <div class="text-center mb-5">
-                <h2 class="fw-bold">Dijital Arşiv ve Çıktılar</h2>
-                <p class="text-muted">Proje kapsamında incelenen orijinal metinler ve transkripsiyonlardan örnek sayfalara aşağıdan erişebilirsiniz. Tam metin ve transkripsiyonlar makale ve kitap yayım süreci tamamlandığında web sitesine eklenecektir.</p>
+                <h2>Dijital Arşiv ve Çıktılar</h2>
+                <p class="text-muted">Proje kapsamında incelenen orijinal metinler ve transkripsiyonlara aşağıdan erişebilirsiniz.</p>
             </div>
 
-            <!-- Sekmeler -->
+            <!-- Sekmeler (Tabs) -->
             <ul class="nav nav-tabs justify-content-center mb-4" id="myTab" role="tablist">
-                <li class="nav-item">
-                    <button class="nav-link active" id="orijinal-tab" data-bs-toggle="tab" data-bs-target="#orijinal" type="button" role="tab">Fransızca Kaynak Metin</button>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="orijinal-tab" data-bs-toggle="tab" data-bs-target="#orijinal" type="button" role="tab">Fransızca Kaynak Metin Örnek Sayfalar</button>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" role="presentation">
                     <button class="nav-link" id="osmanlica-tab" data-bs-toggle="tab" data-bs-target="#osmanlica" type="button" role="tab">Osmanlı Türkçesi Tercümeleri</button>
                 </li>
-                <li class="nav-item">
-                    <button class="nav-link" id="transkrip-tab" data-bs-toggle="tab" data-bs-target="#transkrip" type="button" role="tab">Transkripsiyon Örnekleri</button>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="transkrip-tab" data-bs-toggle="tab" data-bs-target="#transkrip" type="button" role="tab">Metin ve Transkripsiyonlardan Örnek Sayfalar</button>
                 </li>
             </ul>
 
-            <div class="tab-content" id="myTabContent">
-                <!-- 1. Fransızca -->
+            <!-- Sekme İçerikleri -->
+            <div class="tab-content pt-3" id="myTabContent">
+                
+                <!-- 1. Fransızca Orijinal -->
                 <div class="tab-pane fade show active" id="orijinal" role="tabpanel">
-                    <div class="table-responsive mt-3">
+                    <div class="alert alert-light border shadow-sm">
+                        <i class="fas fa-book me-2 text-secondary"></i> Bu metin, Osmanlı Türkçesi tercümelere kaynaklık eden orijinal Fransızca baskıdan birkaç sayfayı içerir. Bu baskı tarafımızca Fransa Milli Kütüphanesinden (The Bibliothèque nationale de France) temin edilmiştir. Tüm metin, kitap çalışması tamamlandığında eklenecektir.
+                    </div>
+                    <div class="table-responsive">
                         <table class="table table-hover align-middle">
                             <thead class="table-light">
-                                <tr><th>Eser Adı</th><th>Yazar</th><th>Dosya</th></tr>
+                                <tr>
+                                    <th>Eser Adı</th>
+                                    <th>Yazar / Müellif</th>
+                                    <th>Yayınevi / Künye</th>
+                                    <th>Dosya</th>
+                                </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><strong>Pour vivre cent ans</strong></td>
+                                    <td>
+                                        <strong>Pour vivre cent ans</strong><br>
+                                        <small class="text-muted">Toute l'hygiène en 22 commandements</small>
+                                    </td>
                                     <td>Dr. Pascault & Georges Moreau</td>
-                                    <td><a href="https://drive.google.com/file/d/16Ct-Nv8SmOm5DjVWoF8E8MwID1SgcJZD/view?usp=sharing" class="download-btn" target="_blank">Görüntüle</a></td>
+                                    <td>Librairie Larousse (Paris)</td>
+                                    <td>
+                                        <a href="https://drive.google.com/file/d/16Ct-Nv8SmOm5DjVWoF8E8MwID1SgcJZD/view?usp=sharing" class="download-btn" target="_blank">
+                                            <i class="fas fa-file-pdf me-1"></i> Görüntüle / İndir
+                                        </a>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- 2. Osmanlıca -->
+                <!-- 2. Osmanlı Türkçesi Nüshalar -->
                 <div class="tab-pane fade" id="osmanlica" role="tabpanel">
-                    <div class="table-responsive mt-3">
+                    <div class="alert alert-light border shadow-sm">
+                        <div class="d-flex">
+                            <i class="fas fa-info-circle me-3 mt-1 text-primary fa-lg"></i>
+                            <div>
+                                <strong>Bilgilendirme:</strong> Bu bölümde eserin tespit edilen 4 farklı Osmanlı Türkçesi tercümesi listelenmiştir. İlk 3 tercüme TÜYEK Portal ve Atatürk Kitaplığı üzerinden dijital olarak temin edilmiştir. Besim Ömer tercümesi ise tarafımızca BİSAV Kütüphanesinden temin edilmiş olup kitaplaşma süreci tamamlandıktan sonra tamamı buraya eklenecektir.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
                         <table class="table table-hover align-middle">
                             <thead class="table-light">
-                                <tr><th>Eser Adı</th><th>Mütercim</th><th>Erişim</th></tr>
+                                <tr>
+                                    <th style="width: 40%;">Nüsha / Eser Adı</th>
+                                    <th>Mütercim (Çevirmen)</th>
+                                    <th>Tarih</th>
+                                    <th style="width: 20%;">Erişim / Dosya</th>
+                                </tr>
                             </thead>
                             <tbody>
-                                <tr><td>Muhafaza-i Hayat Yüz Sene Yaşamak Çaresi</td><td>Emin Hasbi</td><td><a href="https://portal.yek.gov.tr/works/detail/170061" class="btn-portal" target="_blank">Portal</a></td></tr>
-                                <tr><td>Yüz Sene Yaşamak İçin</td><td>Mustafa Münif Paşa</td><td><a href="https://drive.google.com/file/d/1kXTGwpOdZf5BcZmfr9obMw47LI0HkY7I/view?usp=sharing" class="download-btn" target="_blank">İndir</a></td></tr>
-                                <tr><td>Yüz Sene Yaşamanın Çaresi</td><td>Mehmed Raif & Mehmed Cemil</td><td><a href="https://portal.yek.gov.tr/works/detail/170109" class="btn-portal" target="_blank">Portal</a></td></tr>
-                                <tr><td>Yüz Yıl Yaşamak İçin 22 Emr-i Sıhhiye</td><td>Dr. Besim Ömer</td><td><a href="https://drive.google.com/file/d/11rl0dV8GH_67GTsD5uWYiEHys2TsSm8y/view?usp=sharing" class="download-btn" target="_blank">İndir</a></td></tr>
+                                <tr>
+                                    <td>
+                                        <strong>Muhafaza-i Hayat Yüz Sene Yaşamak Çaresi</strong>
+                                    </td>
+                                    <td>Emin Hasbi</td>
+                                    <td>1914</td>
+                                    <td>
+                                        <a href="https://portal.yek.gov.tr/works/detail/170061" target="_blank" class="btn-portal">
+                                            <i class="fas fa-external-link-alt me-1"></i> TÜYEK Portal
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Yüz Sene Yaşamak İçin</strong>
+                                    </td>
+                                    <td>Mustafa Münif Paşa</td>
+                                    <td>1915</td>
+                                    <td>
+                                        <a href="https://drive.google.com/file/d/1kXTGwpOdZf5BcZmfr9obMw47LI0HkY7I/view?usp=sharing" class="download-btn" target="_blank">
+                                            <i class="fas fa-file-pdf me-1"></i> Görüntüle / İndir
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Yüz Sene Yaşamanın Çaresi yahut İlm-i Hıfzıssıhha-i Umumiye’nin 22 Tenbih ve Telhisi</strong>
+                                    </td>
+                                    <td>Mehmed Raif ve Mehmed Cemil</td>
+                                    <td>1916</td>
+                                    <td>
+                                        <a href="https://portal.yek.gov.tr/works/detail/170109" target="_blank" class="btn-portal">
+                                            <i class="fas fa-external-link-alt me-1"></i> TÜYEK Portal
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Yüz Yıl Yaşamak İçin 22 Emr-i Sıhhiye</strong>
+                                    </td>
+                                    <td>Dr. Besim Ömer [Akalın]</td>
+                                    <td>1927</td>
+                                    <td>
+                                        <a href="https://drive.google.com/file/d/11rl0dV8GH_67GTsD5uWYiEHys2TsSm8y/view?usp=sharing" class="download-btn" target="_blank">
+                                            <i class="fas fa-file-pdf me-1"></i> Görüntüle / İndir
+                                        </a>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- 3. Transkripsiyonlar -->
+                <!-- 3. Metin ve Transkripsiyonlar -->
                 <div class="tab-pane fade" id="transkrip" role="tabpanel">
-                    <div class="row mt-4">
-                        <div class="col-md-6 mb-3"><a href="https://drive.google.com/file/d/1L-6b8pVQu2_ORUxh1aZPT2Ro6sULitlJ/view?usp=sharing" target="_blank" class="btn btn-outline-dark w-100 p-3">Emin Hasbi Transkripsiyon</a></div>
-                        <div class="col-md-6 mb-3"><a href="https://drive.google.com/file/d/1KGq2acIgSCdKiYv0FIU36uVbRVUlOwcm/view?usp=sharing" target="_blank" class="btn btn-outline-dark w-100 p-3">Mustafa Münif Transkripsiyon</a></div>
-                        <div class="col-md-6 mb-3"><a href="https://drive.google.com/file/d/1kymd1cmF4oqoamfYIgWJ7LwGcrrzAryC/view?usp=sharing" target="_blank" class="btn btn-outline-dark w-100 p-3">M. Raif & M. Cemil Transkripsiyon</a></div>
-                        <div class="col-md-6 mb-3"><a href="https://drive.google.com/file/d/1rzmHPxlAw1snoy2AhWD1uTEVdcqkJEyu/view?usp=sharing" target="_blank" class="btn btn-outline-dark w-100 p-3">Besim Ömer Transkripsiyon</a></div>
+                    <div class="alert alert-light border shadow-sm mb-4">
+                        <div class="d-flex">
+                            <i class="fas fa-file-signature me-3 mt-1 text-primary fa-lg"></i>
+                            <div>
+                                <strong>Açıklama:</strong> Aşağıda sunulan örnek dosyalar, eserin kaynak metninde yer alan 22 temel koruyucu hekimlik (hıfzıssıhha) kuralından <strong>2. ve 3. kuralların</strong> çevirilerini içermektedir. İlgili bölümler, mütercimlerin üslup ve terminoloji tercihlerini yansıtacak şekilde latinize edilmiştir.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row pt-2">
+                        <div class="col-md-6 mb-3">
+                            <div class="list-group">
+                                <a href="https://drive.google.com/file/d/1L-6b8pVQu2_ORUxh1aZPT2Ro6sULitlJ/view?usp=sharing" target="_blank" class="list-group-item list-group-item-action py-3">
+                                    <div class="d-flex w-100 justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">Emin Hasbi Tercümesi - Transkripsiyon</h6>
+                                            <small class="text-muted">Kitaplaşma süreci tamamlandığında tamamı eklenecektir.</small>
+                                        </div>
+                                        <span class="badge bg-danger"><i class="fas fa-file-pdf"></i> Görüntüle / İndir</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="list-group">
+                                <a href="https://drive.google.com/file/d/1KGq2acIgSCdKiYv0FIU36uVbRVUlOwcm/view?usp=sharing" target="_blank" class="list-group-item list-group-item-action py-3">
+                                    <div class="d-flex w-100 justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">Mustafa Münif Paşa - Transkripsiyon</h6>
+                                            <small class="text-muted">Kitaplaşma süreci tamamlandığında tamamı eklenecektir.</small>
+                                        </div>
+                                        <span class="badge bg-danger"><i class="fas fa-file-pdf"></i> Görüntüle / İndir</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="list-group">
+                                <a href="https://drive.google.com/file/d/1kymd1cmF4oqoamfYIgWJ7LwGcrrzAryC/view?usp=sharing" target="_blank" class="list-group-item list-group-item-action py-3">
+                                    <div class="d-flex w-100 justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">Mehmed Raif & Mehmed Cemil - Transkripsiyon</h6>
+                                            <small class="text-muted">Kitaplaşma süreci tamamlandığında tamamı eklenecektir.</small>
+                                        </div>
+                                        <span class="badge bg-danger"><i class="fas fa-file-pdf"></i> Görüntüle / İndir</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="list-group">
+                                <a href="https://drive.google.com/file/d/1rzmHPxlAw1snoy2AhWD1uTEVdcqkJEyu/view?usp=sharing" target="_blank" class="list-group-item list-group-item-action py-3">
+                                    <div class="d-flex w-100 justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">Besim Ömer Akalın - Transkripsiyon</h6>
+                                            <small class="text-muted">Kitaplaşma süreci tamamlandığında tamamı eklenecektir.</small>
+                                        </div>
+                                        <span class="badge bg-danger"><i class="fas fa-file-pdf"></i> Görüntüle / İndir</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- EKİP -->
+    <!-- Proje Ekibi -->
     <section id="ekip" class="section-padding">
         <div class="container">
             <h2 class="text-center mb-5">Proje Ekibi</h2>
-            <div class="row justify-content-center text-center">
+            <div class="row justify-content-center">
+                
+                <!-- Danışman -->
                 <div class="col-md-5 col-lg-4 mb-4">
-                    <div class="card card-team h-100 p-4">
+                    <div class="card card-team h-100 p-4 text-center">
+                        <div class="mb-3">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 90px; height: 90px; background-color: #e8f5e9; color: var(--primary-color);">
+                                <i class="fas fa-user-tie fa-3x"></i>
+                            </div>
+                        </div>
                         <h5 class="fw-bold">Dr. Öğr. Üyesi Ahmet Göksu</h5>
-                        <p class="text-danger fw-bold mb-1 small">Proje Danışmanı</p>
-                        <p class="small">İstanbul Medeniyet Üniversitesi</p>
+                        <p class="text-danger fw-bold mb-1" style="font-size: 0.9rem;">Proje Danışmanı</p>
+                        <p class="small text-dark mb-2">İstanbul Medeniyet Üniversitesi<br>Bilim Tarihi Enstitüsü<br>Canlı Bilimleri Tarihi Anabilim Dalı Başkanı</p>
+                        <hr class="w-25 mx-auto my-3">
+                        <p class="small text-muted">Akademik Süpervizyon, Transkripsiyon Kontrolü & Mukayeseli Analiz</p>
                     </div>
                 </div>
+
+                <!-- Yürütücü -->
                 <div class="col-md-5 col-lg-4 mb-4">
-                    <div class="card card-team h-100 p-4">
+                    <div class="card card-team h-100 p-4 text-center">
+                        <div class="mb-3">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 90px; height: 90px; background-color: #e8f5e9; color: var(--primary-color);">
+                                <i class="fas fa-user-graduate fa-3x"></i>
+                            </div>
+                        </div>
                         <h5 class="fw-bold">Nurcihan Duymaç</h5>
-                        <p class="text-success fw-bold mb-1 small">Proje Yürütücüsü</p>
-                        <p class="small">Fatih Sultan Mehmet Vakıf Üniversitesi</p>
+                        <p class="fw-bold mb-1" style="color: var(--primary-color); font-size: 0.9rem;">Proje Yürütücüsü</p>
+                        <p class="small text-dark mb-2">Fatih Sultan Mehmet Vakıf Üniversitesi<br>Bilim Tarihi Lisans Öğrencisi</p>
+                        <hr class="w-25 mx-auto my-3">
+                        <p class="small text-muted">Veri Toplama, Transkripsiyon & Mukayeseli Analiz</p>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
+    <!-- Footer -->
     <footer>
         <div class="container text-center">
-            <div class="tubitak-logo-box px-4 py-2 mb-3"><img src="tubitak-logo.png" alt="TÜBİTAK" style="height:50px;"></div>
-            <p class="small opacity-50">&copy; 2024-2026 | Yüz Sene Yaşamak İçin Projesi</p>
+            <!-- TÜBİTAK Logosu (Footer) -->
+            <div class="tubitak-logo-box mb-3 px-4 py-2">
+                <!-- Yerel Logo Dosyası -->
+                <img src="tubitak-logo.png" alt="TÜBİTAK Logo" style="height: 55px; width: auto;">
+            </div>
+            
+            <p class="small text-white-50 w-75 mx-auto mt-2">
+                Bu web sitesi, TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı kapsamında desteklenen proje çıktılarının açık erişimle paylaşılması amacıyla hazırlanmıştır.
+            </p>
+            <div class="mt-4">
+                <i class="fas fa-university fa-lg mx-3 text-white-50"></i>
+                <i class="fas fa-book-open fa-lg mx-3 text-white-50"></i>
+                <i class="fas fa-heartbeat fa-lg mx-3 text-white-50"></i>
+            </div>
+            <hr class="w-25 mx-auto my-4 border-secondary opacity-50">
+            <p class="mb-0 small">&copy; 2024-2026 | Yüz Sene Yaşamak İçin Projesi</p>
         </div>
     </footer>
 
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
